@@ -1,0 +1,25 @@
+{
+ "provenance": {
+  "source_file": "results/w7_nullb_results.json (symer v0.1.5 release)",
+  "field_mapping": "per-cascade field 'D' = Pearson rho between the re-burst timing density and the S(t)/S_max activity profile, as computed by scripts/w7_nullb.py (rho function, np.corrcoef); the medians (rho = +0.37 / -0.13) are recomputable directly from the per-cascade 'D' values in w7_nullb_results.json (no log files are shipped in the release).",
+  "generator": "scripts/w7_nullb.py"
+ },
+ "paper_claim": "Sec. S5 (mechanism null): rho = +0.37 (median) for contact-coupled re-activation vs rho = -0.13 for uncoupled re-bursting, with non-overlapping interquartile ranges (+0.22 to +0.59 vs -0.25 to -0.07).",
+ "coupled": {
+  "n": 169,
+  "rho_median": 0.3675,
+  "rho_iqr": [
+   0.2175,
+   0.5962
+  ]
+ },
+ "uncoupled": {
+  "n": 155,
+  "rho_median": -0.1315,
+  "rho_iqr": [
+   -0.2544,
+   -0.0746
+  ]
+ },
+ "verified_against_paper": true
+}

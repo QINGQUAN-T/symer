@@ -5,7 +5,7 @@ T3  轨迹式：引擎自动推导 db1/db0 = -1 + (alpha/2) b1/b0，闭式解等
 T1  Carothers：Xn = (1+r)/(1+r-2pB)；alpha=1 时 1-pB = sqrt(b0)，r=1 退化为
     Xn = 1/(1-p)；冻结线复现（alpha=1: b0f=(1-r)^2, b1f=2r(1-r)；alpha=3, r=0.9
     数值锚点 b0f=0.05676, b1f=0.08648, Xn=19）。
-T2  Flory 分散度：alpha=1, r=1 时 Đ = 1+p（SI §7 强测试 T1），p->1 极限 Đ = 2；
+T2  Flory 分散度：alpha=1, r=1 时 Đ = 1+p（原文（ChemRxiv）SI §7 强测试 T1），p->1 极限 Đ = 2；
     数值锚点 r=0.8, pB=0.45: Xw = 3.016736（SI 双路径校验值）。
 """
 import sys
@@ -86,7 +86,7 @@ def test_carothers_anchor():
     b1f = 2 * (1 - r) - 2 * b0f  # 冻结线：2*b0f + b1f = 2(1-r)
     check("T1d alpha=1 冻结: b1f = 2r(1-r)", sp.simplify(b1f - 2 * r * (1 - r)) == 0)
 
-    # 数值锚点（SI §8 验证记录）：alpha=3, r=0.9
+    # 数值锚点（原文（ChemRxiv）SI §8 验证记录）：alpha=3, r=0.9
     u = sp.symbols("u", positive=True)
     root = sp.nsolve(u**3 - 2 * u**2 + sp.Rational(1, 10), u, 0.24)  # b0f = u^2
     b0f_n = float(root) ** 2
@@ -98,7 +98,7 @@ def test_carothers_anchor():
 
 
 def test_flory_dispersity_anchor():
-    """T2 Flory Đ = 2（经 SI §7.7 重均公式 + 轨迹式）。"""
+    """T2 Flory Đ = 2（经原文（ChemRxiv）SI §7.7 重均公式 + 轨迹式）。"""
     b0, b1 = sp.symbols("b0 b1", nonnegative=True)
     p = sp.Symbol("p", positive=True)
 

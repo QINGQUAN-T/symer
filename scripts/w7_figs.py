@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""W7 图表: 论文图 3/4/5/6/7/8/9/10 统一渲染（v4 稿图号）。
+"""W7 图表: 论文图 3/4/5/6/7/8/9/10 统一渲染（v4 稿图号；现手稿编号映射：图3/4/5→主文 Fig.3/4/5，图6→SI S1，图7→SI S2，图8→SI S3，图9→主文 Fig.7，图10→SI S4，见 data_README.md）。
 数据源: results/*.json（图级源数据, 由 w3_figs_data / w4_lone_spreader /
 w6_network_ledger / w6_failure_boundary / w7_measure / w7_sim_archives /
 w7_network_ci 生成）。面板标号 (a)(b)(c) 统一右上角。
-输出: results/figs/fig{3,4,5,6,7,8,9,10}-*.pdf"""
+输出: results/figs_legacy/fig{3,4,5,6,7,8,9,10}-*.pdf（旧编号遗留渲染器）"""
 import json
 import os
 import matplotlib as mpl
@@ -22,7 +22,7 @@ mpl.rcParams.update({
 OI = {"blue": "#0072B2", "verm": "#D55E00", "green": "#009E73",
       "purple": "#CC79A7", "orange": "#E69E00", "black": "#000000"}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIGD = f'{ROOT}/results/figs'
+FIGD = f'{ROOT}/results/figs_legacy'
 
 os.makedirs(FIGD, exist_ok=True)
 sim = json.load(open(f'{ROOT}/results/w7_simarchive_results.json'))
@@ -38,7 +38,7 @@ def _load(name):
 def tag(ax, s):
     ax.set_title(s, loc='left', fontsize=10)
 
-# ---------------- Fig 10 (v4: simulated archives) ----------------
+# ---------------- Fig 10（v4 编号；现 SI 图 S4: simulated archives） ----------------
 fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.0))
 TH = 2.0
 ax = axes[0]
@@ -94,10 +94,10 @@ ax.set_ylim(0, 0.031)
 ax.set_ylabel(r'median $\hat\alpha$')
 tag(ax, '(c)')
 fig.tight_layout()
-fig.savefig(f'{FIGD}/fig10-simarchive.pdf', bbox_inches='tight')
-print('fig10-simarchive saved')
+fig.savefig(f'{FIGD}/figS4-simarchive.pdf', bbox_inches='tight')
+print('figS4-simarchive saved')
 
-# ---------------- Fig 7 (v4: network CI) ----------------
+# ---------------- Fig 7（v4 编号；现 SI 图 S2: network CI） ----------------
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.9))
 ax = axes[0]
 pts = net['exp']
@@ -140,8 +140,8 @@ ax.set_ylim(0, 19)
 ax.set_ylabel(r'ledger deviation at $\langle k\rangle\simeq 8$ (%)')
 tag(ax, '(b)')
 fig.tight_layout()
-fig.savefig(f'{FIGD}/fig7-networkci.pdf', bbox_inches='tight')
-print('fig7-networkci saved')
+fig.savefig(f'{FIGD}/figS2-networkci.pdf', bbox_inches='tight')
+print('figS2-networkci saved')
 
 # ================= 图级数据渲染（v0.1.2 新增, v4 稿图号） =================
 def fig3_law1():
@@ -300,7 +300,7 @@ def fig6_boundary():
     ax.legend(loc='upper right', frameon=False, fontsize=6.5)
     tag(ax, '(b)')
     fig.tight_layout()
-    fig.savefig(f'{FIGD}/fig6-boundary.pdf', bbox_inches='tight')
+    fig.savefig(f'{FIGD}/figS1-boundary.pdf', bbox_inches='tight')
     plt.close(fig)
     print('fig6 saved')
 
@@ -336,7 +336,7 @@ def fig8_lonespreader():
     ax.legend(frameon=False, fontsize=7, loc='upper left')
     tag(ax, '(b)')
     fig.tight_layout()
-    fig.savefig(f'{FIGD}/fig8-lonespreader.pdf', bbox_inches='tight')
+    fig.savefig(f'{FIGD}/figS3-lonespreader.pdf', bbox_inches='tight')
     plt.close(fig)
     print('fig8 saved')
 
@@ -389,7 +389,7 @@ def fig9_realcascades():
     ax.set_ylabel(r'$\hat\alpha$ pooled, cluster bootstrap 95% CI')
     tag(ax, '(c)')
     fig.tight_layout()
-    fig.savefig(f'{FIGD}/fig9-realcascades.pdf', bbox_inches='tight')
+    fig.savefig(f'{FIGD}/fig7-realcascades.pdf', bbox_inches='tight')
     plt.close(fig)
     print('fig9 saved')
 

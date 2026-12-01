@@ -1,5 +1,6 @@
 """一键回归：聚合物三锚点 + 谣言 Gate-1（符号 / 数值 / SSA 三段）。
-（A2SP 谣言家族的闸门 1 验证；49 项，见 logs/run_tests.log。）"""
+（A2SP 谣言家族的闸门 1 验证；49 项。）"""
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -15,8 +16,8 @@ stages = [
 if __name__ == "__main__":
     failures = []
     for name, args, stage in stages:
-        env = {"PYTHONPATH": str(HERE), "PATH": "/usr/bin:/bin:/usr/local/bin",
-               "HOME": str(Path.home()), "RUMOR_STAGE": stage or "all"}
+        env = os.environ.copy()
+        env.update({"PYTHONPATH": str(HERE), "RUMOR_STAGE": stage or "all"})
         print(f"\n===== {name} =====", flush=True)
         r = subprocess.run([sys.executable, *args], cwd=HERE, env=env)
         if r.returncode != 0:

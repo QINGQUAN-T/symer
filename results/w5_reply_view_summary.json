@@ -1,0 +1,58 @@
+{
+ "provenance": {
+  "source_file": "results/w5_main_results.json (symer v0.1.5 release), keys re_view and per_cascade_RE_6h",
+  "generator": "scripts/w5_invert.py (reply-cascade view of the SNAP Higgs-Twitter activity records; source-level star aggregation, theta = 6 h)",
+  "bootstrap": {
+   "B": 2000,
+   "seed": 20261018,
+   "scheme": "cascade-level cluster bootstrap"
+  }
+ },
+ "paper_claim": "Sec. 6.2: on the reply-cascade view of the same records (8 cascades qualify), x2 ~= 3.2% and alpha ~= 4.3% (per-cascade median; bootstrap CI [0%, 10.9%]; one cascade reaches 22.4%); cascade-aggregate caliber: reply x2 2.5% vs retweet 1.6%; reply alpha 2.5% [1.1%, 10.0%] vs retweet 2.2% [1.6%, 3.0%].",
+ "pipeline_funnel": {
+  "dropped_span": 0,
+  "dropped_dormant": 26,
+  "passed_guards": 26,
+  "passed_regression": 8,
+  "qualifying_cascades": 8
+ },
+ "ledger": {
+  "raw_single_burst": 577,
+  "raw_multi_burst": 15,
+  "ledger_pool": 592
+ },
+ "per_cascade": {
+  "n": 8,
+  "alpha_median": 0.0428,
+  "alpha_max": 0.2238,
+  "x2_median": 0.0321,
+  "alpha_percasc_ci": [
+   0.0,
+   0.10887147722692643
+  ]
+ },
+ "cascade_aggregate": {
+  "x2_pooled": 0.02534,
+  "x2_pooled_ci": [
+   0.01109,
+   0.05406
+  ],
+  "alpha_pooled": 0.02545,
+  "alpha_pooled_ci": [
+   0.01057,
+   0.10039
+  ],
+  "ic_med": 0.964,
+  "mu_med": 0.9791
+ },
+ "retweet_reference_points": {
+  "x2_pooled_theta6": 0.0158,
+  "alpha_pooled_theta6": 0.0221,
+  "alpha_pooled_ci_theta6": [
+   0.0163,
+   0.0295
+  ],
+  "source": "results/w7_measure.json theta_6h"
+ },
+ "verified_against_paper": true
+}

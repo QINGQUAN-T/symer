@@ -274,7 +274,7 @@ def test_ssa_sanity():
           abs(frac2 - law) < 0.03, f"x2份={frac2:.4f} vs 律={law:.4f}")
     check("R8b SSA 终态无知者占比小（mu<1 近饱和）", i_f_frac < 0.10,
           f"i_f/N = {i_f_frac:.4f}")
-    check("R8b2 SSA 终态账本守恒 x1+x2=N-1（定理 8，有限 N 恰余一个传播者）",
+    check("R8b2 SSA 终态账本守恒 x1+x2=N-1（定理 5，有限 N 恰余一个传播者）",
           (x1_tot + x2_tot) == (N - 1) * seeds,
           f"x1+x2={x1_tot + x2_tot} vs (N-1)*seeds={(N - 1) * seeds}")
     print(f"      SSA 详情: N={N}, seeds={seeds}, i_f/N={i_f_frac:.4f}, "

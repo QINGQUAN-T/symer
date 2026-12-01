@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""W7-R5 测量模型数据包（审稿意见 #2；v0.1.2 重写为自含管线）。
+"""W7-R5 测量模型数据包（审稿意见 #2；v0.1.2 重写为自含管线；v0.1.5 与 manuscript261201 定理编号对齐）。
 
 对 Higgs-Twitter RT/RE 档案、theta∈{2,6,24}h 输出:
   - 守卫漏斗: >=30事件源数 -> span>=2theta -> 休眠删失守卫 -> 回归过箱
@@ -9,10 +9,10 @@
   - 每级联 alpha_hat 分布（中位数、四分位、bootstrap CI）
   - alpha_pooled = mu_med * x2/x1 及其联合簇 bootstrap CI（审稿意见 M1:
     池化估计量与每级联估计量分开报告，不确定性由级联级联合重采样给出）
-  - RE(回复)视角: theta=6h 同一管线（论文 §7.2(iii)）
+  - RE(回复)视角: theta=6h 同一管线（论文 SI S6）
 
 输出: results/w7_measure.json（汇总）
-      results/w5_main_results.json（逐级联记录 + RT/RE 汇总, 供 w7_figs 图 9）
+      results/w5_main_results.json（逐级联记录 + RT/RE 汇总, 供 w7_figs 绘制现主文 Figure 7（v4 编号图 9））
 随机种子: bootstrap 固定 seed=20261018, B=2000。
 """
 import json, os, sys
@@ -169,7 +169,7 @@ def main():
     json.dump(res, open(OUT, 'w'), indent=1, ensure_ascii=False)
     print('->', os.path.relpath(OUT, ROOT))
 
-    # RE(回复)视角: theta=6h（论文 §7.2(iii)，n=8 探索性）
+    # RE(回复)视角: theta=6h（论文 SI S6，n=8 探索性）
     casc_re = load_rt(data_path, 'RE')
     t_end_re = max(t for evs in casc_re.values() for _, t in evs)
     print('RE events:', sum(len(v) for v in casc_re.values()),
@@ -180,9 +180,9 @@ def main():
         'meta': {
             'dataset': 'SNAP Higgs-Twitter activity_time',
             'pipeline': 'w5_invert.analyze_cascade (bins=16), guards: >=30 events, '
-                        'span>=2theta, dormancy censor 24h; ledger pool = P-1 (Theorem 8)',
+                        'span>=2theta, dormancy censor 24h; ledger pool = P-1 (Theorem 5)',
             'bootstrap': 'cascade-level cluster bootstrap, B=2000, seed=20261018',
-            'version': 'symer v0.1.4',
+            'version': 'symer v0.1.5',
         },
         'theta': [{'theta_h': th_h, **res[f'theta_{th_h:g}h']} for th_h in (2.0, 6.0, 24.0)],
         're_view': {'theta_h': 6.0, **res_re['theta_6h']},

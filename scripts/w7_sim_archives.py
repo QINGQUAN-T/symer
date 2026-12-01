@@ -11,7 +11,7 @@
 零假设（负控制·合成侧）：alpha=0 档案 -> alpha_hat 的假阳性率。
 
 输出: results/w7_simarchive_results.json
-      （图 10 由 scripts/w7_figs.py 渲染至 results/figs/fig10-simarchive.pdf）
+      （SI 图 S4：scripts/render_fig10.py 渲染，定稿归档 results/figs_si/figS4-simarchive.pdf）
 """
 import json, sys, os
 import numpy as np
@@ -21,7 +21,7 @@ from w5_invert import analyze_cascade, pooled  # 复用同一反演管线
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_JSON = ROOT + '/results/w7_simarchive_results.json'
-# 图由 scripts/w7_figs.py 统一渲染: results/figs/fig10-simarchive.pdf（v4 稿图 10）
+# 图由 scripts/render_fig10.py 渲染: results/figs_si/figS4-simarchive.pdf（现 SI 图 S4；v4 编号图 10）
 
 
 def ssa_events(N, alpha, mu, eps_count, rng, k1=1.0):

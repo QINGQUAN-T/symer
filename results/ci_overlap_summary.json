@@ -1,0 +1,10 @@
+{
+ "provenance": {
+  "source_file": "results/w6_network_ledger_data.json (symer v0.1.5 release), key summary.ci_overlap_frac",
+  "generator": "scripts/w6_network_ledger.py (line: overlap = float(np.mean(hi >= lo)); summ['ci_overlap_frac'] = overlap); consumed by scripts/w7_figs.py for the Fig. 5(a) annotation",
+  "experiment": "Poisson configuration model, <k> = 8, N ~ 2e4, mu = 0.5; mean pooled trajectories at alpha = 0.5 vs alpha = 3 on the same random graphs, four graphs x four SSA seeds"
+ },
+ "paper_claim": "Sec. 5.1: the mean pooled trajectories at alpha = 0.5 and alpha = 3 overlap within Monte Carlo error (CI overlap 100%).",
+ "ci_overlap_frac": 1.0,
+ "verified_against_paper": true
+}

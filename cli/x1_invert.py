@@ -1,11 +1,11 @@
 """W5 数据演示：真实转发级联上的 x1 反演 CLI.
 
-模型 ↔ 档案映射（A2SP 谣言家族；论文 §7.1–7.2）：
+模型 ↔ 档案映射（A2SP 谣言家族；论文 §6.1 与 SI S4）：
   级联        = 同一源用户 v 的全部转推事件 (u, v, t)   [Higgs activity_time, RT 行]
   招募        = 用户 u 对该源内容的首次转推             -> i 减一, S 加一
   再激活(ARM) = u 在间隔 > theta 后再次转推同源内容     -> r 减一, s2 加一
   出传(R)     = u 的末次转推（a posteriori 判定）        -> S 减一
-  孤传播者    = 级联末次事件的那个用户（命运删失）       -> 账本池 = P - 1（定理 8 的 −1/N）
+  孤传播者    = 级联末次事件的那个用户（命运删失）       -> 账本池 = P - 1（定理 5 的 −1/N）
 免拟合检验：轨迹回归 ΔS/Δi = a + b·(S/i)（y 取 −dS/di 约定，见 pts_y 注释），
 截距 a 理论值 +1（合并层 dS/di = −1 + μS/i），斜率 b = −μ；
 反演：mu_hat = −b；alpha_hat = mu_hat * x2/x1（x1,x2 在"已出传"池上计）。
@@ -117,7 +117,8 @@ def main():
     ap.add_argument("--out", default="w5_demo")
     ap.add_argument("--theta-hours", type=float, nargs="+", default=[6.0],
                     help="会话化间隔（小时），可多个做敏感性")
-    ap.add_argument("--min-users", type=int, default=30)
+    ap.add_argument("--min-events", "--min-users", dest="min_events", type=int, default=30,
+                    help="级联最少事件数（按事件数过滤；旧名 --min-users 仍可用）")
     ap.add_argument("--bins", type=int, default=16)
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=20261009)
@@ -125,17 +126,23 @@ def main():
     a = ap.parse_args()
 
     casc = load_rt(a.activity, a.rtype)
+    if not casc:
+        print("no cascades ingested; nothing to invert")
+        json.dump({"dataset": a.dataset, "rt_events": 0, "sources": 0, "theta": []},
+                  open(a.out + "_results.json", "w"), indent=1)
+        print("->", a.out + "_results.json")
+        return
     t_end = max(t for evs in casc.values() for _, t in evs)
     rng = np.random.default_rng(a.seed)
     results = {"dataset": a.dataset, "rt_events": sum(len(v) for v in casc.values()),
                "sources": len(casc), "t_end_utc": int(t_end),
-               "dormancy_hours": 24.0, "min_users": a.min_users,
+               "dormancy_hours": 24.0, "min_events": a.min_events,
                "bins": a.bins, "boot": a.boot, "theta": []}
     for th_h in a.theta_hours:
         th = th_h * 3600.0
         rows = []
         for v, evs in casc.items():
-            if len(evs) < a.min_users:
+            if len(evs) < a.min_events:
                 continue
             span = max(t for _, t in evs) - min(t for _, t in evs)
             if span < 2 * th:
@@ -149,11 +156,14 @@ def main():
         summ = pooled(rows, a.boot, np.random.default_rng(a.seed)) if rows else {}
         results["theta"].append(dict(theta_h=th_h, n_cascades=len(rows),
                                      pooled=summ, rows=rows))
-        print(f"theta={th_h}h: 级联 {len(rows)} | mu_med={summ['mu']['median']:.3f} "
-              f"[{summ['mu']['lo']:.3f},{summ['mu']['hi']:.3f}] | "
-              f"alpha_med={summ['alpha']['median']:.3f} "
-              f"[{summ['alpha']['lo']:.3f},{summ['alpha']['hi']:.3f}] | "
-              f"x2={summ['x2']['median']:.3f}")
+        if rows:
+            print(f"theta={th_h}h: 级联 {len(rows)} | mu_med={summ['mu']['median']:.3f} "
+                  f"[{summ['mu']['lo']:.3f},{summ['mu']['hi']:.3f}] | "
+                  f"alpha_med={summ['alpha']['median']:.3f} "
+                  f"[{summ['alpha']['lo']:.3f},{summ['alpha']['hi']:.3f}] | "
+                  f"x2={summ['x2']['median']:.3f}")
+        else:
+            print(f"theta={th_h}h: no cascades passed the guards")
     json.dump(results, open(a.out + "_results.json", "w"), indent=1)
     print("->", a.out + "_results.json")
 

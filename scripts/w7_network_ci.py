@@ -6,7 +6,7 @@ A) 指数置信区间: Poisson <k>∈{4,6,8,12,20,40}, mu=0.5, alpha=1, N=2e4。
    log-log 幂律拟合 + bootstrap 指数 CI。
 B) 参数依赖 (<k>=8): mu∈{0.5,2}×alpha∈{0.5,1,3}; N∈{5e3,2e4}。
 输出: results/w7_network_ci.json
-      （图 7 由 scripts/w7_figs.py 渲染至 results/figs/fig7-networkci.pdf；v4 稿图 7）
+      （SI 图 S2：scripts/render_fig7.py 渲染，定稿归档 results/figs_si/figS2-networkci.pdf；v4 编号图 7）
 """
 import json, os, sys
 import numpy as np

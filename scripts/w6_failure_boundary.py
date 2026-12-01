@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""W6 图级源数据存档（审稿意见 M6.4）: 论文图 6（网络失效边界）。
+"""W6 图级源数据存档（审稿意见 M6.4）: 论文 SI 图 S1（网络失效边界；原主文图 6）。
 
 (a) 触达失效边界: Poisson <k>∈{4,6,8,12,20,40}, alpha=1, mu=0.5, N=2e4,
     8 SSA 种子/点; R_f/N = (x1+x2)/N 与 HMF（w3_lib.hmf_final, 同度分布）;
     完全混合极限 R_f=1-eps 处的水平线。
 (b) 账本偏差 vs <k>（log-log）: Poisson 同扫描 + scale-free（tau=2.5, 3.0,
     匹配 <k>=8）diamonds。
-种子协议: 本图 8 种子/点（图 7 为 10 图实现×3 种子，见 App. D 种子说明）。
+种子协议: 本图 8 种子/点（SI 图 S2 为 10 图实现×3 种子，见 App. D 种子说明）。
 输出: results/w6_failure_boundary_data.json
 """
 import json, os, sys

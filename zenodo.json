@@ -1,0 +1,38 @@
+{
+ "title": "symer v0.1.5: symbolic kernel for asymmetric two-step pairing (A2SP) processes (step-growth polymerization / two-stage rumor cascades)",
+ "description": "Configurable symbolic-dynamics kernel implementing the asymmetric two-step pairing (A2SP) mechanism of the companion paper: every elementary event is a pairwise contact, the two steps draw on distinct partner pools, and every channel rate is multiplied by one common partner-pool factor. One engine covers step-growth polymerization (AA+BB polycondensation, Flory/Carothers family, consumable common factor [A]) and a modified two-stage Maki–Thompson/Daley–Kendall cascade (catalytic common factor S). The common factor cancels exactly in the trajectory equations, leaving fit-free closed forms. Contents (paper anchors): Law I tail trichotomy and ledger laws (main Figs. 3-4; results/w3_law1_data.json, w3_law2_data.json, w3_smallg_data.json, w2_tails_results.json); Law II final-size law (Theorem 2, Eq. (7); w3_law2_data.json); the lone-spreader theorem (Theorem 5, SI Fig. S3; w4_lone_spreader_data.json, w3_finiten.json); final-size inversion incl. CLI cli/x1_invert.py (Corollary 1, main Fig. 7; w5_main_results.json); network double-ledger CI (main Fig. 5; w6_network_ledger_data.json); mean-field failure boundary (SI Fig. S1; w6_failure_boundary_data.json); composition-deviation CIs and parameter sweeps (SI Fig. S2; w7_network_ci.json); validity gates g-dagger(mu) for the phase diagram (main Fig. 6, Table 3; w7_gstar.json, w6_boundary_data_mu1.json, w6_boundary_data_mu2.json); real-cascade measurement and inversion (Sec. 6.1-6.2, main Fig. 7; w7_measure.json); negative controls and the mechanism null (SI Sec. S5; w7_negctl_results.json, w7_nullb_results.json); simulated-archive validation with degradation study (SI Fig. S4; w7_simarchive_results.json, w7_simarchive_results_16bin.json); 10-generator-seed robustness sweep (w7_seed_variation.json, w7_seed_variation_16bin*.json); f>=3 nested-ledger conjecture checks (SI Sec. S7; w8_f3_conjecture.json). Gillespie SSA cross-check (N=6e4, six seeds per cell): maximum ledger deviation 0.95% (x1 caliber). Final-size (terminal stifler-composition) law: (x1,x2) = (mu/(alpha+mu), alpha/(alpha+mu)). Regression suite run_tests.py: 49/49 (16 polymer + 33 rumor: 13 sym / 17 num / 3 ssa). Seeds, parameter grids and acceptance gates are documented in each script header and in data_README.md (the SNAP file must be renamed to data/higgs-activity.txt.gz). Figure-level source data in results/*.json; final figures in results/figs_main/ (main-text Figs. 3-7) and results/figs_si/ (SI Figs. S1-S4). Run logs are not shipped; seeds, parameter grids and acceptance gates are recorded in results/*.json headers and in each script header. Companion paper: Q. Tang, 'Terminal-state theorems for a two-stage Maki–Thompson variant: final size, stifler composition, and non-identifiability from pooled statistics' (preprint, doi 10.48550/arXiv.2610.41206).",
+ "creators": [
+  {
+   "name": "Tang, Qingquan",
+   "affiliation": "Wuhan Textile University, Wuhan, China",
+   "orcid": "0000-0002-1519-1570"
+  }
+ ],
+ "license": "MIT",
+ "upload_type": "software",
+ "access_right": "open",
+ "version": "v0.1.5",
+ "pubdate": "2026-12-01",
+ "keywords": [
+  "statistical mechanics",
+  "rumor spreading",
+  "Maki–Thompson model",
+  "asymmetric two-step pairing (A2SP)",
+  "polymerization",
+  "exactly solvable",
+  "Gillespie algorithm",
+  "reproducibility"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "10.48550/arXiv.2610.41206",
+   "relation": "isSupplementTo",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://github.com/QINGQUAN-T/symer",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  }
+ ]
+}

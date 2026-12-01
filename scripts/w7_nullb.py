@@ -8,7 +8,7 @@
     (升级耦合: 再爆发与 S(t) 活动相关 -> 偏向大 S;
      非耦合: 与 S(t) 无关 -> S(t_b)/S_max 近似活动加权均匀)
 判别统计量 D = mean[S(t_b)/S_max] - mean_t[S(t)/S_max] (耦合>0, 非耦合≈0)
-输出: results/w7_nullb_results.json（图 10 相关统计见 w7_figs.py；v4 稿 §7.4）
+输出: results/w7_nullb_results.json（统计汇总见 w7_figs.py；对应现论文 SI S5）
 """
 import json, os, sys
 import numpy as np

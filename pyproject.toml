@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symer"
+version = "0.1.5"
+description = "Symbolic kernel for asymmetric two-step pairing (A2SP) processes: step-growth polymerization and two-stage rumor cascades"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Qingquan Tang", affiliation = "Wuhan Textile University"}]
+dependencies = ["sympy>=1.12", "numpy>=1.26", "scipy>=1.10", "matplotlib>=3.8", "networkx>=3.2"]
+
+[tool.setuptools]
+packages = ["symer", "symer.configs"]

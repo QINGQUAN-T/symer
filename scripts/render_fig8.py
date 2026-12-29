@@ -6,7 +6,7 @@
 本脚本 = 原 w3_figs 图3 代码 + 既定风格增量（图6/7口径）：
   1) 去网格（原版 axes.grid alpha 0.25 开启）；
   2) (b) 右轴标签去描述词：原 "1−R_f (ledger/composition −1/N correction)" → "1−R_f"
-     （与 SI 图 S3 图注的记号一致）；左轴/图例 |S_f|→n_f（定理 5/图注记号统一）；
+     （与 SI 图 S3 图注的记号一致）；左轴/图例 |S_f|→n_f（定理 4/图注记号统一）；
      (a) 纵轴补 "95%"（对齐 SI 图 S3 图注）；
   3) 其余忠实原版：六 μ 系列（o--, cols6，逐 N 重合、黑 μ=3 在顶层）、(a) 图例左上两列、
      (b) x=N（对数）+ 绿 𝔼[|S_f|]（左轴，恒=1.00）+ 灰点线 1.00 + 右轴橙方 1−R_f 随
@@ -45,7 +45,7 @@ OI = {"blue": "#0072B2", "verm": "#D55E00", "green": "#009E73",
 
 rows = json.load(open(DATA))
 
-# ---------------- 数据核验（定理 5 恒等式，36 行） ----------------
+# ---------------- 数据核验（定理 4 恒等式，36 行） ----------------
 bad = [r for r in rows
        if r['E_Sf'] != 1.0 or r['E_if'] != 0.0 or r['P_dead'] != 0.0
        or r['P_Sf1'] != 1.0 or abs(r['reach'] - (1.0 - 1.0 / r['N'])) > 1e-12]
@@ -80,13 +80,13 @@ for N in Ns_sorted:
     Esf.append(float(np.mean([r['E_Sf'] for r in rr])))
     one_minus.append(float(np.mean([1.0 - r['reach'] for r in rr])))  # = E_Sf/N = 1/N
 ax.plot(Ns_sorted, Esf, 'o', ms=4.5, color=OI['green'], mec='k', mew=0.4,
-        label=r'$\mathbb{E}[n_f]$ (measured)')       # R1d：|S_f|→n_f（对齐定理 5 与 SI 图 S3 图注）
+        label=r'$\mathbb{E}[n_f]$ (measured)')       # R1d：|S_f|→n_f（对齐定理 4 与 SI 图 S3 图注）
 ax.axhline(1.0, color='0.6', ls=':', lw=0.8)
 ax2 = ax.twinx()
 ax2.loglog(Ns_sorted, one_minus, 's--', ms=4, color=OI['verm'], lw=1)
 nn = np.logspace(np.log10(Ns_sorted[0]), np.log10(Ns_sorted[-1]), 20)
 ax2.loglog(nn, 1.0 / nn, ':', color='0.4', lw=0.9)
-ax2.set_ylabel(r'$1-R_f$', color=OI['verm'])      # R1d：去 "(composition −1/N correction)" 描述词
+ax2.set_ylabel(r'$1-\phi_f$', color=OI['verm'])      # R1d：去 "(composition −1/N correction)" 描述词
 ax2.tick_params(axis='y', which='both', colors=OI['verm'])  # R1d：minor 刻度同步橙染
 ax2.set_ylim(1e-5, 3e-2)
 ax.set_xscale('log')

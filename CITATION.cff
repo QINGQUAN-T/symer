@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use symer, please cite it using this metadata."
-title: "symer: 符号核 v0 家族（本版本 v0.1.5）——非对称两步配对（A2SP）过程的统一符号引擎（聚合/谣言两家族）"
+title: "symer: 符号核 v0 家族（本版本 v0.1.6）——非对称两步配对（A2SP）过程的统一符号引擎（聚合/谣言两家族）"
 abstract: >-
   可配置的符号动力学内核，实现伴随论文命名的非对称两步配对机制 A2SP
   （asymmetric two-step pairing）：每个基本事件都是成对接触，两步取自不同的
@@ -14,14 +14,14 @@ abstract: >-
   gamma=1）。终尺寸律 (x1,x2) = (mu/(alpha+mu),
   alpha/(alpha+mu)) 为精确定理（终尺寸律验证最大偏差 0.95%，x₁ 口径）。含回归锚点
   （Carothers 方程、Flory D=2、原文轨迹式）与 Gillespie SSA 数值核。
-  伴随论文预印本：doi 10.48550/arXiv.2610.41206。
+  内核公式（公共因子消去）在反应中间体逐步聚合的文献中早有报道：Kihara, Komatsu, Takata, Endo, Macromolecules 1999, 32, 4776–4783。伴随的 A2SP toolkit 单独归档于 Zenodo（doi 10.5281/zenodo.25679443）。伴随论文预印本：doi 10.48550/arXiv.2610.41206。
 authors:
   - family-names: Tang
     given-names: Qingquan
     affiliation: "Wuhan Textile University, Wuhan, China"
     orcid: "https://orcid.org/0000-0002-1519-1570"
-version: v0.1.5
-date-released: "2026-12-01"
+version: v0.1.6
+date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/QINGQUAN-T/symer"
 doi: 10.5281/zenodo.23282847

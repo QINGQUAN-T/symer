@@ -180,9 +180,9 @@ def main():
         'meta': {
             'dataset': 'SNAP Higgs-Twitter activity_time',
             'pipeline': 'w5_invert.analyze_cascade (bins=16), guards: >=30 events, '
-                        'span>=2theta, dormancy censor 24h; ledger pool = P-1 (Theorem 5)',
+                        'span>=2theta, dormancy censor 24h; ledger pool = P-1 (Theorem 4)',
             'bootstrap': 'cascade-level cluster bootstrap, B=2000, seed=20261018',
-            'version': 'symer v0.1.5',
+            'version': 'symer v0.1.6',
         },
         'theta': [{'theta_h': th_h, **res[f'theta_{th_h:g}h']} for th_h in (2.0, 6.0, 24.0)],
         're_view': {'theta_h': 6.0, **res_re['theta_6h']},

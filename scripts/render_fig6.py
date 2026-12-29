@@ -57,11 +57,11 @@ fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.9))
 # ---------------- (a) reach 失效边界：3 μ quenched + 3 μ HMF + MF 线 ----------------
 ax = axes[0]
 for d, col, mu in ARMS:
-    rf = [r['rf_N_mean'] for r in d['reach']]
-    er = [r['rf_N_sd'] for r in d['reach']]
+    rf = [r['reach_mean'] for r in d['reach']]
+    er = [r['reach_sd'] for r in d['reach']]
     ax.errorbar(KS, rf, yerr=er, fmt='o-', ms=4, lw=1, color=col,
                 capsize=2, label=fr'quenched $\mu={mu:g}$')
-    hmf = [1.0 - r['hmf_reach'] - r['hmf_i_f'] for r in d['reach']]  # 修正 reach
+    hmf = [r['hmf_reach'] for r in d['reach']]   # v0.1.6: HMF reach = 1-i_f
     ax.plot(KS, hmf, '^', ms=4, lw=0.8, ls='--', color=col, alpha=0.85,
             label=fr'HMF annealed $\mu={mu:g}$')
 ax.axhline(1.0, ls='--', lw=0.7, color='0.55')
@@ -70,7 +70,11 @@ ax.text(0.97, 0.965, 'MF: $R_f=1$', transform=ax.transAxes, ha='right',
 ax.set_xscale('log')
 ax.set_xticks(KS); ax.set_xticklabels([str(k) for k in KS])
 ax.minorticks_off()
-ax.set_ylim(0.55, 1.045)
+rf_all = [v for r in d05['reach'] for v in
+          [r['reach_mean'], r['hmf_reach']]] + \
+         [v for dd in (d1, d2) for r in dd['reach'] for v in
+          [r['reach_mean'], r['hmf_reach']]]
+ax.set_ylim(min(rf_all) - 0.015, 1.012)   # v0.1.6b：按全部序列自适应，避免裁切
 ax.set_xlabel(r'$\langle k\rangle$')          # R1d：去描述词（与图7一致）
 ax.set_ylabel(r'$R_f/N$')                      # R1d：裸符号（reach 见图注）
 # 图例左缘对齐 k=6 刻度（log 轴占比 0.176），右缘收进框内
@@ -97,14 +101,13 @@ for r in d05['ledger_dev_sf']:
                 fmt=mk, ms=5, color=mcol, capsize=2,
                 label=fr'SF $\tau={r["tau"]:g}$')
 ax.axhline(2.0, ls=':', lw=0.8, color='0.5')
-ax.text(25, 2.08, '$\\pm 2\\%$', ha='center', va='bottom',
-        fontsize=7, color='0.4')
+ax.text(25, 2.08, '2%', ha='center', va='bottom', fontsize=7, color='0.4')
 ax.set_xscale('log'); ax.set_yscale('log')
 ax.set_xticks(KS); ax.set_xticklabels([str(k) for k in KS])
 ax.minorticks_off()
 ax.set_ylim(1.8, 22)
 ax.set_xlabel(r'$\langle k\rangle$')          # R1d：去描述词（与图7一致）
-ax.set_ylabel(r'$|x_2/(x_1+x_2)-\alpha/\gamma|$ (%)')
+ax.set_ylabel(r'relative composition deviation (%)')   # 100|share/law-1|
 ax.legend(loc='lower left', frameon=False, fontsize=6.8, handletextpad=0.4)
 tag(ax, '(b)')
 
@@ -113,5 +116,5 @@ out = f'{OUTDIR}/figS1-boundary.pdf'
 fig.savefig(out, bbox_inches='tight')
 fig.savefig(out.replace('.pdf', '.png'), bbox_inches='tight')
 plt.close(fig)
-print('figS1-boundary saved (R1d mu-sweep: 3 quenched + 3 HMF + SF + per-mu guides)')
+print('figS1-boundary saved (v0.1.6: consistent reach for quenched & HMF; relative-dev axis)')
 print('output:', out)

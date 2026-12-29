@@ -1,4 +1,4 @@
-# symer —— 非对称两步配对（A2SP）过程的符号核 v0（本发布 v0.1.5）
+# symer —— 非对称两步配对（A2SP）过程的符号核 v0（本发布 v0.1.6）
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23282847.svg)](https://doi.org/10.5281/zenodo.23282847)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -40,7 +40,7 @@ A2SP（非对称两步配对）系统——每个基本事件都是成对接触�
 partner-pool factor）：聚合家族是消耗型公共因子 [A]（A-单体池），谣言家族是
 催化型公共因子 S（传播者池，`partner_consumed=False` 的"催化家族接口"）。
 在轨迹方程 dY/dX 中该公共因子**完全消去**，留下只含
-无量纲参数的闭式可解方程：
+无量纲参数的闭式可解方程（这一内核公式在经反应中间体、两步取自不同伙伴池的逐步聚合文献中早有报道：Kihara, Komatsu, Takata, Endo, *Macromolecules* 1999, 32, 4776–4783；配套的 A2SP toolkit 单独归档于 Zenodo，doi 10.5281/zenodo.25679443）：
 
 | 家族 | 公共因子 | 引擎 | 共振线 |
 |---|---|---|---|
@@ -65,7 +65,7 @@ scripts/             论文级可复现脚本与图级数据生成器（v0.1.1�
 results/             图级源数据 JSON；定稿图 results/figs_main/（主文图 3–7）与
                      results/figs_si/（SI 图 S1–S4），文件名按现手稿编号
 cli/                 x1_invert.py 真实级联反演命令行
-run_tests.py         一键回归（49 项全部通过，2026-12-01）
+run_tests.py         一键回归（49 项全部通过；2026-12-27 复核）
 ```
 
 ## 运行
@@ -92,7 +92,7 @@ RUMOR_STAGE=sym python tests/test_rumor_gate1.py   # 只跑符号段
    终态出传者池职业构成
    (x1,x2) = (μ,α)/(α+μ)，与种子规模无关；α = μ·x2/x1（线性反演）。
 5. **饱和与尾部分类**：对一切 μ>0 均为渐近饱和、不存在有限时刻饱和
-   （硬冻结已被解析排除，见论文定理 1 与附录 A）；μ>1 代数尾 S/i → 1/(μ−1)；
+   （硬冻结已被解析排除，见论文定理 1 与 SI 节 S8）；μ>1 代数尾 S/i → 1/(μ−1)；
    μ=1 对数临界；μ<1 幂律尾 i∼t^{−1/μ}。（早期文档中"μ<1 有限时刻饱和"
    的说法不准确，已在 v0.1.2 更正。）
 6. **随机仿真交叉**：Gillespie SSA（N=6×10⁴，6 seeds/格点）终态职业
@@ -117,10 +117,11 @@ python3 cli/x1_invert.py --activity <activity_time.txt.gz> --rtype RT \
 
 输出：逐级联账本（x̂₁, x̂₂）、免拟合恒等式检验（轨迹回归截距，理论 +1）、
 μ̂ 与 α̂ = μ̂·x̂₂/x̂₁ 及层级 bootstrap 置信带。已在 Higgs-Twitter
-（SNAP，354,930 转推事件）上验证：截距中位 1.08（θ=6h，N=298 级联），
-池化 α̂ = 2.21%（级联级簇 bootstrap 95% CI [1.63%, 2.95%]；每级联估计
-中位 0，上四分位 2.2%（θ=6 h））。映射约定与误差预算见论文 §6.1–6.2 与 SI S4–S6，
-results/w7_measure.json。
+（SNAP，354,930 转推事件）上验证：截距中位 1.08（θ=6h，N=298 级联，与
+results/w7_measure.json 一致）。注意口径：CLI 的层级 bootstrap 重采样的是
+每级联 α̂ 的中位数（逐组口径：中位 0，上四分位 2.2%，θ=6 h），不产生级联
+聚合的 α̂ = 2.21% [1.63%, 2.95%]；头条聚合估计由 scripts/w7_measure.py 的
+cluster_bootstrap 生成。映射约定与误差预算见论文 §6.1–6.2 与 SI S4–S6。
 
 ## v0.1.1 新增：审稿修订复现脚本（W7）
 
@@ -132,7 +133,7 @@ results/w7_measure.json。
 | `w7_nullb.py` | Null B 机制区分（耦合升级 vs 非耦合再爆发） | SI S5 |
 | `w7_network_ci.py` | 网络双账本 CI 重叠 | §5.1, Fig. 5 |
 | `w7_negative_controls.py` | 负对照（失配/打乱） | SI S5 |
-| `w7_gstar.py` | g† 相图与分支检查 | §5.2, Table 3 |
+| `w7_gstar.py` | g† 相图与分支检查 | §5.2，Table S1（SI） |
 | `w7_measure.py` | 实测级联统计量 | §6.1 / SI S4 |
 | `w7_figs.py` | 图级数据统一生成（旧编号快速渲染器，输出 results/figs_legacy/；正式定稿渲染用 render_fig*.py） | 数据 results/ |
 | `analyze16.py` | 16-bin 重跑数字对账脚本 | SI S4 |
@@ -176,7 +177,7 @@ PDF 分别在 `results/*.json` 与定稿图 `results/figs_main/`、`results/figs
 
 **② R1d 定稿同步与数据补收**：新增论文级渲染器 `scripts/render_fig3/5/6/7/10.py`
 与 `render_fig49_16bin.py`（R1d 定稿版）；定稿图归档 `results/figs_main/`（主文图 3–7）与
-`results/figs_si/`（SI 图 S1–S4），PDF+PNG 共 18 份，图件内容与 R1d 定稿包逐字一致；文件名按现手稿编号修订（原 R1d 名 fig9→fig7、fig6-boundary→figS1-boundary、fig7-networkci→figS2-networkci、fig8-lonespreader→figS3-lonespreader、fig10-simarchive→figS4-simarchive，其余沿用）；补收图源数据
+`results/figs_si/`（SI 图 S1–S4），PDF+PNG 共 18 份（主文图与 R1d 定稿包逐字一致；SI 图 S1–S4 于 v0.1.6 重制为 300 dpi，图 S3 轴标签 1−φ_f）；文件名按现手稿编号修订（原 R1d 名 fig9→fig7、fig6-boundary→figS1-boundary、fig7-networkci→figS2-networkci、fig8-lonespreader→figS3-lonespreader、fig10-simarchive→figS4-simarchive，其余沿用）；补收图源数据
 `results/w3_finiten.json`（SI 图 S3 孤传播者定理）、`results/w2_tails_results.json`
 （Law I 线性化尾斜率锚点）、`results/w7_seed_variation_16bin*.json` 与
 `w7_simarchive_results_16bin.json`（16-bin 稳健性）；数值更新
@@ -197,8 +198,17 @@ PDF 分别在 `results/*.json` 与定稿图 `results/figs_main/`、`results/figs
   `results/w7_simarchive_results.json`（数值更新）外，其余 results/*.json
   与 v0.1.4 逐位一致；`symer/` 逻辑未改，仅 `__init__.py` 增加 `__version__`。
 
-- **引用**：见 `CITATION.cff`。引用最新版本（v0.1.5）请用其版本 DOI
+- **引用**：见 `CITATION.cff`。引用最新版本（v0.1.6）请用其版本 DOI
   （见 Release 页）；引用任意版本可用概念 DOI：[10.5281/zenodo.23282847](https://doi.org/10.5281/zenodo.23282847)。
+
+## v0.1.6（2026-12-28 修订，评审驱动的代码与数据修正）
+
+代码与数据变更：HMF 退休通量改为 ODE 状态同步积分（`w3_lib.hmf_final`，原实现为轨迹
+网格上的事后梯形积分）；`w6_failure_boundary.py` 参数化（--mu/--alpha/--out）并重生成
+三臂归档 JSON；HMF 度分布孤立类条件化（与 quenched 端口径对齐）；渲染器轴标签与
+误差棒修正（v0.1.6b）。文档同步：论文编号迁移对齐（Theorem 4 / SI S8 / Table S1）、
+补 Kihara 1999 内核渊源引用、注明配套 A2SP toolkit DOI、SI 图 S1–S4 重制为 300 dpi。
+详见 CHANGELOG.md。
 
 ## 许可
 

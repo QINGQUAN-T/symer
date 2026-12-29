@@ -202,8 +202,14 @@ def simulate_network(adj, alpha, mu, eps_count, rng, t_grid=None, t_max=np.inf):
 # ----------------------------------------------------------------------
 # HMF 退火 ODE（k 类；每边速率制，与网络同轴）
 # ----------------------------------------------------------------------
-def hmf_final(p_k, alpha, mu, t_max=5e4, n_store=3000):
-    """返回 dict(i_f, x1, x2, t, S)。p_k 为类分布向量（下标=度）。"""
+def hmf_final(p_k, alpha, mu, t_max=1e6, n_store=300):
+    """退火 HMF 终态（退休通量 x1,x2 作为 ODE 状态同步积分）。
+
+    返回 dict(i_f, x1, x2, retired, share, reach, t, S,
+              classlaw_maxdev, resid_flux)。
+    p_k 为类分布向量（下标=度）。逐度类终态组成核对：
+    对 ik(t_max)<1e-8 的非孤立类，x2k/(x1k+x2k) 应等于 alpha/(alpha+mu)。
+    """
     from scipy.integrate import solve_ivp
     ks = np.nonzero(p_k > 1e-16)[0]
     pk = p_k[ks]
@@ -211,29 +217,40 @@ def hmf_final(p_k, alpha, mu, t_max=5e4, n_store=3000):
     kavg = float((ks * pk).sum())
 
     def rhs(t, y):
-        ik, s1k, s2k = y[:nc], y[nc:2 * nc], y[2 * nc:]
+        ik, s1k, s2k = y[:nc], y[nc:2 * nc], y[2 * nc:3 * nc]
+        x1k, x2k = y[3 * nc:4 * nc], y[4 * nc:5 * nc]
         theta = float((ks * pk * (s1k + s2k)).sum()) / kavg
         return np.concatenate([
             -ks * ik * theta,
             ks * ik * theta - (alpha + mu) * ks * s1k * theta,
-            alpha * ks * s1k * theta - mu * ks * s2k * theta])
+            alpha * ks * s1k * theta - mu * ks * s2k * theta,
+            mu * pk * ks * s1k * theta,
+            mu * pk * ks * s2k * theta])
 
     y0 = np.concatenate([np.full(nc, 1.0 - 1e-3), np.full(nc, 1e-3),
-                         np.zeros(nc)])
+                         np.zeros(3 * nc)])
     ts = np.linspace(0, t_max, n_store)
     sol = solve_ivp(rhs, (0, t_max), y0, method="LSODA", rtol=1e-9,
                     atol=1e-13, t_eval=ts)
     y = sol.y[:, -1]
-    ys = sol.y
-    s1t, s2t = ys[nc:2 * nc], ys[2 * nc:]
-    Sk = s1t + s2t
+    ik, s1k, s2k = y[:nc], y[nc:2 * nc], y[2 * nc:3 * nc]
+    x1k, x2k = y[3 * nc:4 * nc], y[4 * nc:5 * nc]
+    Sk = s1k + s2k
     theta = ((ks * pk) @ Sk) / kavg
-    x1 = mu * float(np.trapezoid(
-        (s1t * (ks * pk)[:, None]).sum(axis=0) * theta, ts))
-    x2 = mu * float(np.trapezoid(
-        (s2t * (ks * pk)[:, None]).sum(axis=0) * theta, ts))
-    return dict(i_f=float((pk * y[:nc]).sum()), x1=x1, x2=x2, t=ts,
-                S=pk @ Sk)
+    resid = mu * theta * float((ks * pk * Sk).sum())   # 末端残余退休通量
+    x1, x2 = float(x1k.sum()), float(x2k.sum())
+    # 逐度类终态组成核对（Law II 的类级版本）
+    law = alpha / (alpha + mu)
+    maxdev = 0.0
+    for c in range(nc):
+        tot = x1k[c] + x2k[c]
+        if ik[c] < 1e-8 and tot > 1e-12:
+            maxdev = max(maxdev, abs(x2k[c] / tot - law) / law)
+    i_f = float((pk * ik).sum())
+    return dict(i_f=i_f, x1=x1, x2=x2, retired=x1 + x2,
+                share=x2 / max(x1 + x2, 1e-300), reach=1.0 - i_f,
+                t=ts, S=pk @ Sk, classlaw_maxdev=float(maxdev),
+                resid_flux=float(resid))
 
 
 def poisson_pmf(mean_k, kmax=200):

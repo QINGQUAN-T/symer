@@ -12,7 +12,7 @@
     STIF1/2: S_j x S_k -> S_j + R 速率 k2 * s_k * (s1+s2)
          出传：被再接触的新/熟传播者以 k2 出传（听到第二次而厌倦，DK 机制）
 公共因子：S = s1 + s2（催化型传播者池，在轨迹方程中完全消去）。
-无量纲群：mu = k2/k1（出传/招募比），gamma = alpha + mu（职业层引擎指数）。
+无量纲群：mu = k2/k1（出传/招募比），gamma = alpha + mu（history-resolved 层引擎指数）。
 
 W1 裁决（详见备忘录）：
   * 被接触驱动（被动）：招募与武装的速率都正比于伙伴池密度 -> 公共因子消去；
@@ -77,12 +77,16 @@ def pooled_slope(mu):
     return -1 + mu * S / i
 
 
-def career_slope(alpha, mu):
-    """职业层引擎：ds1/di = -1 + gamma * s1 / i，gamma = alpha + mu。"""
+def layer_slope(alpha, mu):
+    """history-resolved 层引擎：ds1/di = -1 + gamma * s1 / i，gamma = alpha + mu。"""
     s1, i = sp.Symbol("s1", nonnegative=True), sp.Symbol("i", nonnegative=True)
     gamma = alpha + mu
     return -1 + gamma * s1 / i, gamma
 
+
+
+# Legacy alias retained for API stability (tests/cli import career_slope).
+career_slope = layer_slope
 
 def frozen_inventory_law(alpha, mu):
     """冻结库存律（W1 手推主结果）：(x1, x2) = (mu, alpha)/(alpha+mu)。

@@ -21,10 +21,10 @@ The data files themselves are NOT redistributed in this repository.
 
 ## Control naming map
 
-Main-text §6.2 (full treatment in SI Sec. S5) controls vs. keys in `results/w7_negctl_results.json`: (C1) timestamp shuffling = `C1_time_shuffle`; (C2) source shuffling = `C2_source_shuffle`; (C3) activity-preserving shuffling = `C4_activity_shuffle` (historical key name kept for archival continuity); (C4) burst-label randomization = `null_b` in `w7_nullb_results.json` and the burst-label entries of `w7_negctl_results.json`.
+Main-text §6.2 (full treatment in SI Sec. S5) controls vs. keys in `results/w7_negctl_results.json`: (C1) timestamp shuffling = `C1_time_shuffle`; (C2) source shuffling = `C2_source_shuffle`; (C4) activity-preserving shuffling = `C4_activity_shuffle` (historical key name kept for archival continuity; there is no C3); the burst-label randomization (by-construction null) = `null_b` in `w7_nullb_results.json` and the burst-label entries of `w7_negctl_results.json`.
 
 
-## Figure-to-script map (v0.1.5)
+## Figure-to-script map (established v0.1.5; unchanged in v0.1.6)
 
 Manuscript figures (main Figs. 3-7 and SI Figs. S1-S4) are regenerated one-to-one
 by the `scripts/render_fig*.py` scripts from the archived figure-level source

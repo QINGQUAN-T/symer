@@ -66,16 +66,14 @@ gmin_s = np.concatenate([[min(gx1[0], gsh[0])], np.minimum(gx1, gsh),
                          [min(gx1[-1], gsh[-1])]])
 gmax_s = np.concatenate([[max(gx1[0], gsh[0])], np.maximum(gx1, gsh),
                          [max(gx1[-1], gsh[-1])]])
-# exact = 两门之下；perturbed = 两门之间；failed = 两门之上
-# 评审修正：exact = g<g_valid=min(两道门)；perturbed = g_valid<g<1；failed = g>1
+# v0.1.6b：exact 仅 g=0；g_valid 之下 = 选定指标误差 <2%；之上 = >2%；g=1 仅参考线
 gvalid_s = gmin_s
 ax.fill_between(mu_s, YLO, gvalid_s, color=OI['green'], alpha=0.16, lw=0)
-ax.fill_between(mu_s, gvalid_s, 1.0, color=OI['orange'], alpha=0.20, lw=0)
-ax.fill_between(mu_s, 1.0, YHI, color=OI['verm'], alpha=0.13, lw=0)
-# 三相标注：纵轴与 μ=1 虚竖线之间，文字颜色对应各区底色
-ax.text(0.67, 1.50, 'failed', fontsize=7, color='black', ha='center')
-ax.text(0.67, 0.12, 'perturbed', fontsize=7, color='black', ha='center')
-ax.text(0.67, 0.0072, 'exact laws', fontsize=7, color='black', ha='center')
+ax.fill_between(mu_s, gvalid_s, YHI, color=OI['orange'], alpha=0.20, lw=0)
+# 区域标注（v0.1.6b 评审修正：exact 仅在 g=0；g=1 仅作 classical MT 参考线）
+ax.text(0.55, 0.12, 'relative error > 2%', fontsize=7, color='black', ha='center')
+ax.text(0.55, 0.0072, 'relative error < 2%', fontsize=7, color='black', ha='center')
+ax.text(1.03, 1.35, 'classical MT: $g = 1$', fontsize=6.5, color='0.35', ha='left')
 # 有效性边界（粗绿）：exact laws 的真实边界 = min(两道门)
 ax.plot(mu, np.minimum(gx1, gsh), lw=1.8, color=OI['green'], zorder=3,
         label=r'$g_{\rm valid}=\min(g^\dagger)$')
@@ -135,7 +133,7 @@ ax.set_ylim(1.75, 20)
 ax.set_yticks([2, 4, 10, 20])
 ax.set_yticklabels(['2', '4', '10', '20'])
 ax.set_xlabel(r'$\langle k\rangle$')
-ax.set_ylabel('composition deviation (%)')
+ax.set_ylabel('relative composition deviation (%)')
 ax.legend(loc='lower left', bbox_to_anchor=(0.02, 0.085), frameon=False,
           fontsize=6.3, handletextpad=0.4, labelspacing=0.3)
 tag(ax, '(b)')

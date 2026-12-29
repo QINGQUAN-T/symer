@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "source_file": "results/w7_nullb_results.json (symer v0.1.5 release)",
+  "source_file": "results/w7_nullb_results.json (symer v0.1.6 release; data unchanged since v0.1.5)",
   "field_mapping": "per-cascade field 'D' = Pearson rho between the re-burst timing density and the S(t)/S_max activity profile, as computed by scripts/w7_nullb.py (rho function, np.corrcoef); the medians (rho = +0.37 / -0.13) are recomputable directly from the per-cascade 'D' values in w7_nullb_results.json (no log files are shipped in the release).",
   "generator": "scripts/w7_nullb.py"
  },

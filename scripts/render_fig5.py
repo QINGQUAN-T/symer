@@ -66,7 +66,7 @@ ax.grid(False)                                        # R1d：去网格
 ax.set_xscale('log')
 ax.set_xlabel('$t$'); ax.set_ylabel('$S(t)/N$')
 ov = d['summary']['ci_overlap_frac']
-ax.text(0.97, 0.06, f'95% CI overlap: {ov*100:.1f}%',
+ax.text(0.97, 0.06, 'empirical 2.5%-97.5% run intervals overlap',
         transform=ax.transAxes, ha='right', fontsize=7)
 ax.set_ylim(top=0.52)    # 峰值 0.414@t≈1.3 在左侧，顶部留净空避免左上图例压峰
 ax.legend(loc='upper left', frameon=False, fontsize=7)  # R1d：右上→左上

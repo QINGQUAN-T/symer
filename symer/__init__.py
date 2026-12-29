@@ -10,7 +10,7 @@
      （common partner-pool factor；API 参数名沿用 carrier——聚合 [A] /
      谣言传播者池 S）完全消去、符号求解闭式解、残差归零校验。
 """
-__version__ = "0.1.5"
+__version__ = "0.1.6"
 
 from .spec import Channel, ReactionSystem
 from .engine import (

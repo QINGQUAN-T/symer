@@ -72,18 +72,17 @@ ax = axes[0]
 pts = net['exp']
 zz = np.array([p['k'] for p in pts], float)
 dv = np.array([p['dev_mean'] for p in pts], float)
-er = np.array([p['dev_sd'] for p in pts], float) * 1.96
+er = np.array([p['dev_sd'] for p in pts], float)   # v0.1.6: +-原SD原（非bootstrap CI）
 ax.errorbar(zz, dv, yerr=er, fmt='o-', ms=4, lw=1, color=OI['blue'],
-            capsize=2, label='simulation (10 graphs $\\times$ 3 seeds)')
+            capsize=2, label='simulation $\\pm$1 SD (10 graphs $\\times$ 3 seeds)')
 fit = net['fit']
 sl, ic = np.polyfit(np.log(zz), np.log(dv), 1)
 xs = np.geomspace(zz.min() * 0.85, zz.max() * 1.15, 50)
 ax.plot(xs, np.exp(ic) * xs ** sl, '--', lw=0.9, color=OI['orange'],
-        label=fr'fit $\langle k\rangle^{{-{fit["exponent"]:.2f}}}$ '
-              fr'[{-fit["hi"]:.2f}, {-fit["lo"]:.2f}]')
+        label=r'fit $\langle k\rangle^{-0.71}$ (descriptive, six points)')
 ax.grid(False)                                    # R1d：去网格
 ax.set_xlabel(r'$\langle k\rangle$')                                  # R1d：去描述词（如图6）
-ax.set_ylabel(r'$|x_2/(x_1+x_2)-\alpha/(\alpha+\mu)|$ (%)')          # R1d：数学式（图注记号）
+ax.set_ylabel(r'relative composition deviation (%)')          # R1d：数学式（图注记号）
 ax.set_ylim(0, 16)
 ax.legend(loc='upper right', frameon=False, fontsize=7)  # R1d：左下→右上（用户指示）
 tag(ax, '(a)')
@@ -98,7 +97,7 @@ groups = [
 ticklabels, vals, errs, cols = [], [], [], []
 for grp, col in zip(groups, ['blue', 'orange', 'green']):
     for s in grp:
-        vals.append(s['dev_mean']); errs.append(1.96 * s['dev_sd']); cols.append(col)
+        vals.append(s['dev_mean']); errs.append(s['dev_sd'])   # v0.1.6b: ±1 SD（与 (a) 一致）; cols.append(col)
         lab = {'mu0.5': r'$\mu=0.5$', 'mu1': r'$\mu=1$', 'mu2': r'$\mu=2$',
                'a0.5': r'$\alpha=0.5$', 'a3': r'$\alpha=3$',
                'N5e3': r'$N=5{\times}10^3$'}[s['label']]
@@ -111,8 +110,8 @@ ax.axvline(2.5, color='0.8', lw=0.7)             # 组分隔（蓝|橙边界；5
 ax.set_xlim(-0.35, 5.35)                          # R1d：端柱贴边，消除首柱与纵轴间留白（0.05 缓冲护描边/须帽）
 ax.set_xticks(range(len(vals))); ax.set_xticklabels(ticklabels, fontsize=7.5)
 ax.set_ylim(0, 19)
-ax.set_ylabel('$|x_2/(x_1+x_2)-\\alpha/(\\alpha+\\mu)|$\n'
-        '(%) at $\\langle k\\rangle\\simeq 8$')               # R1d：数学式+k条件（两行）
+ax.set_ylabel('relative composition deviation (%)\n'
+        'at $\\langle k\\rangle\\simeq 8$')               # v0.1.6：相对偏差口径（两行）
 ax.grid(False)                                    # R1d：去网格
 tag(ax, '(b)')
 

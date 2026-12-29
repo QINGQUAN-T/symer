@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "source_file": "results/w5_main_results.json (symer v0.1.5 release), keys re_view and per_cascade_RE_6h",
+  "source_file": "results/w5_main_results.json (symer v0.1.6 release; data unchanged since v0.1.5), keys re_view and per_cascade_RE_6h",
   "generator": "scripts/w5_invert.py (reply-cascade view of the SNAP Higgs-Twitter activity records; source-level star aggregation, theta = 6 h)",
   "bootstrap": {
    "B": 2000,

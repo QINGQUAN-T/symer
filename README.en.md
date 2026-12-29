@@ -22,7 +22,7 @@ leaving closed-form, parameter-free laws:
 |---|---|---|---|
 | polymerization | [A] (consumed) | db1/db0 = −1 + (α/2)·b1/b0 | α = 2 (log tail) |
 | rumor, merged ledger | S (catalytic) | dS/di = −1 + μ·S/i | μ = 1 (algebraic tail) |
-| rumor, career ledger | S (catalytic) | ds1/di = −1 + γ·s1/i, γ = α+μ | γ = 1 (log branch) |
+| rumor, history-resolved ledger | S (catalytic) | ds1/di = −1 + γ·s1/i, γ = α+μ | γ = 1 (log branch) |
 
 **Final-size law** (terminal stifler-pool composition; exact theorem): the
 history-resolved split (x₁, x₂) = (μ, α)/(α+μ), independent of seed size —
@@ -92,7 +92,7 @@ Run (see `data_README.md` for the SNAP Higgs-Twitter download step):
 
 ## Citation
 
-**Tang, Q. (2026). *symer*: symbolic kernel v0 (this release v0.1.5) for asymmetric two-step pairing
+**Tang, Q. (2026). *symer*: symbolic kernel v0 (this release v0.1.6) for asymmetric two-step pairing
 (A2SP) processes (aggregation / rumor families). Zenodo.**
 Base archive (v0.1.0): [10.5281/zenodo.23282848](https://doi.org/10.5281/zenodo.23282848);
 v0.1.3 archive: [10.5281/zenodo.23477878](https://doi.org/10.5281/zenodo.23477878);
@@ -102,4 +102,4 @@ Companion paper (preferred citation): *Terminal-state theorems for a two-stage
 Maki–Thompson variant: final size, stifler composition, and
 non-identifiability from pooled statistics* (preprint,
 [doi:10.48550/arXiv.2610.41206](https://doi.org/10.48550/arXiv.2610.41206)).
-Machine-readable metadata: `CITATION.cff`. License: MIT.
+The kinetic core (common-factor cancellation over distinct partner pools) follows the step-polymerization lineage of Flory, Carothers, and Kihara, Komatsu, Takata and Endo (*Macromolecules* 1999, 32, 4776–4783, doi 10.1021/ma981835l); the companion A2SP toolkit is separately archived on Zenodo (doi 10.5281/zenodo.25679443). Machine-readable metadata: `CITATION.cff`. License: MIT.
